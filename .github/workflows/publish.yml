@@ -2,7 +2,9 @@ name: publish
 on:
   push:
     branches: [main]
-    tags: ['v*']
+  schedule:
+    # Weekly rebuild so the rolling :6 tag follows upstream's newest Ghost 6 release.
+    - cron: '0 3 * * 1'
   workflow_dispatch:
 jobs:
   build:
@@ -22,7 +24,8 @@ jobs:
         with:
           context: .
           push: true
+          pull: true
           provenance: false
           tags: |
-            ghcr.io/bon5co/ghost-railway:6.60.0
+            ghcr.io/bon5co/ghost-railway:6
             ghcr.io/bon5co/ghost-railway:latest

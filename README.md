@@ -4,13 +4,14 @@
 
 **Deploy on Railway:** [Ghost template](https://railway.com/deploy/ghost-or-just-updated-substack-alternati?referralCode=Z1xivh&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-A Railway wrapper image for [Ghost](https://ghost.org) 6.60.0, the open-source
+A Railway wrapper image for [Ghost](https://ghost.org) 6, the open-source
 publishing platform (a self-hosted Substack / Medium alternative). It packages
-the official `ghost:6.60.0-alpine` image so a Railway deploy comes up **already
+the official `ghost:6-alpine` image (upstream's rolling major tag) so a Railway deploy comes up **already
 owned by you** instead of waiting to be claimed by the first stranger who opens
 the URL.
 
-Image: `ghcr.io/bon5co/ghost-railway:6.60.0`
+Image: `ghcr.io/bon5co/ghost-railway:6` (also `:latest`), rebuilt on every push to `main`
+and every Monday 03:00 UTC so it follows each Ghost 6 release.
 
 ## Why this exists
 
@@ -44,8 +45,9 @@ This image closes that window:
 - **The content volume is repaired** on boot (Railway mounts volumes owned by
   uid 0; Ghost runs as `node`), and the shipped theme/content skeleton is
   restored so a fresh mount is not empty.
-- **The image is pinned** to 6.60.0 against the incumbents' moving tags, on an
-  app that migrates its database forward on boot.
+- **The image follows one major line.** It is built from `ghost:6-alpine` and
+  rebuilt weekly, so it takes every Ghost 6 release and never crosses to a new
+  major on its own, on an app that migrates its database forward on boot.
 
 ## Variables
 
@@ -55,7 +57,7 @@ This image closes that window:
 | `GHOST_ADMIN_PASSWORD` | *(required)* | Owner password; boot fails if empty. |
 | `GHOST_BLOG_TITLE` | `My Ghost Site` | Site title, seeded once. |
 | `GHOST_ADMIN_NAME` | `Owner` | Owner display name. |
-| `database__connection__*` | — | MySQL connection (host/port/user/password/database). |
+| `database__connection__*` | `port` = 3306 | MySQL connection (host/user/password/database come from the template; `database__client` is `mysql` in the image). |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | — | Optional real SMTP; overrides the mailpit sink. |
 
 Requires a MySQL 8 service and a volume mounted at `/var/lib/ghost/content`.
