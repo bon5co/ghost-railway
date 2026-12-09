@@ -1,7 +1,17 @@
-# Railway wrapper for Ghost 6.60.0 (open-source publishing platform).
-# Pins the image, bundles nginx + mailpit, and adds a boot-time Owner seed so a
-# fresh deploy is never anonymously claimable. See railway-entrypoint.sh.
-FROM ghost:6.60.0-alpine
+# Railway wrapper for Ghost 6 (open-source publishing platform).
+# Follows upstream's rolling major tag, bundles nginx + mailpit, and adds a
+# boot-time Owner seed so a fresh deploy is never anonymously claimable. See
+# railway-entrypoint.sh. A weekly scheduled build republishes :6.
+# upstream: TryGhost/Ghost
+FROM ghost:6-alpine
+
+# Database settings the Railway template used to carry as literal variables. A
+# literal variable publishes as a required blank on the deploy form, so they
+# live in the image; the host, user, password and database name still arrive
+# from the template as references to the MySQL service.
+ENV NODE_ENV=production \
+    database__client=mysql \
+    database__connection__port=3306
 
 # nginx: public gateway + /inbox mailpit UI + /healthz (Ghost front-end 301s any
 # request without X-Forwarded-Proto: https, so the healthcheck cannot dial Ghost

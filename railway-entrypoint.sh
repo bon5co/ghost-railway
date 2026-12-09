@@ -1,5 +1,5 @@
 #!/bin/bash
-# Railway entrypoint for Ghost 6.60.0.
+# Railway entrypoint for Ghost 6.
 #  - repairs the uid-0 volume mount (Railway mounts volumes owned by root)
 #  - seeds the Ghost Owner over loopback BEFORE nginx opens the public $PORT,
 #    so a fresh deploy is never anonymously claimable (the AzuraCast rule)
